@@ -1,12 +1,15 @@
 # Pegboard demo
 
-`rer demo` opens a fresh, signed-in Pegboard Demo at `/app`, past first-run setup.
-Pegboard is currently a Base foundation. The demo shows its real signed-in home,
-the Path view's empty state; there are no projects, tasks, workspace tables or
-product sample records yet.
-`src/demo.ts` idempotently completes the existing owner's first-run record and,
-since the demo skips setup, names the owner Wes Holloway (the app pick's person)
-in place of Base's default "Owner".
+`rer demo` opens a fresh, signed-in Pegboard Demo as Wes Holloway. Projects
+lists Harbor Coffee’s retail packaging launch. Open it to see work across
+To do, Doing and Done, including a printer proof, a dependency chain and the
+first shipment milestone. The related records populate the team, personal
+tasks, timeline, workload, portfolio, goals, reports, time, recurring work,
+intake and review screens.
+
+`src/demo.ts` writes the sample once per demo copy. Each visitor can edit the
+sample or create their own work in that copy. A new regular installation
+opens with an empty project list.
 
 Base's demo wrapper supplies the title and brand suffix, with no top bar or outbox.
 Invitations succeed with mail silently suppressed. Public reads run normally;

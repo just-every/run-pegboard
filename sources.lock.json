@@ -223,7 +223,7 @@
       "executable": false
     },
     "DEMO.md": {
-      "sha256": "97d3bdaa6d8f07ee837528bfc631b29bf0f1e3c62b35cbfc211f6461588fac09",
+      "sha256": "93eb911a97e2171f599aaf515ff239f0a2afa8754712800c764a9ae67c8a58e1",
       "executable": false
     },
     "deploy-demo.json": {
@@ -2103,7 +2103,23 @@
       "executable": false
     },
     "src/demo.ts": {
-      "sha256": "b682b9182aac4e59e093a6871428dda8df735db4421ee1cb1c4c0f09bc84eec5",
+      "sha256": "f56bee8513f9f770c9f1c398d550e353cc9546cac78968fb8030da2c39cd9186",
+      "executable": false
+    },
+    "src/demo/operations.ts": {
+      "sha256": "5beb4aadfd26e00bb74e9312e6eb7512f7f1e0949e4278ec28fd0af1099e36ae",
+      "executable": false
+    },
+    "src/demo/planning.ts": {
+      "sha256": "2093afcecc669cd2e6d300f40a2d38b027ff2536ac037c003ddf21332ba341f2",
+      "executable": false
+    },
+    "src/demo/review.ts": {
+      "sha256": "3390b7b8a79752be95d639d264dedf00ac183d5c1bd972510c0cf9438c8dbf9b",
+      "executable": false
+    },
+    "src/demo/work.ts": {
+      "sha256": "43b792251d61afad9903096f1e1dd37ed7cb87b8309dffc09474a0fba2277409",
       "executable": false
     },
     "src/dev-personas.ts": {
@@ -4495,7 +4511,7 @@
       "executable": false
     },
     "tests/runtime.mjs": {
-      "sha256": "5291d667e96aa2db36b630971cfc40dcdd84b812061d3bea10e323be10f1d2c2",
+      "sha256": "96efc49d08face7dfebbf882bbe4e7560f951d7fd922fc2b7bd7da2c06b0548a",
       "executable": false
     },
     "tests/scenarios/access-privacy.mjs": {
