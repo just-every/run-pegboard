@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-11-29
+
+Pegboard demos open with Harbor Coffee’s retail packaging launch, including tasks, a team, scheduled work, approvals, and reports.
+
+New regular installations start with an empty workspace.
+
 ## 0.1.0 — 2026-11-27
 
 First release of Pegboard, with a hosted demo and setup for a Business with or without a mail provider.
