@@ -191,7 +191,7 @@
       "executable": false
     },
     ".gitignore": {
-      "sha256": "b4da2040d53dc96910eef39ae2331674f6324d8bfdf014a36a574cf4462a81c3",
+      "sha256": "433bd2dc33b3b24c7e17a3c946437baa93b84248e4a5051b9798f0e8c7e6e21b",
       "executable": false
     },
     ".node-version": {
@@ -203,7 +203,7 @@
       "executable": false
     },
     "AGENTS.md": {
-      "sha256": "23cbe0c9ee259922421a00b3ed8ae5d31473eaca4abd748b94acf2b54e63d57f",
+      "sha256": "e9dc9c54111b826ecb26fd8c5ea1ac447df4e621103bc0c0c2111e354d5f2f1b",
       "executable": false
     },
     "base-copies.json": {
@@ -211,7 +211,7 @@
       "executable": false
     },
     "CHANGELOG.md": {
-      "sha256": "c34364934cefa838725bebd6e6f5916ea6938caa7ee89428e4c16acb9b112b24",
+      "sha256": "64c2bf65e9eedf2b0d63f2bbd3a2b6c430c1fbce3575556ef41d1460d1035c15",
       "executable": false
     },
     "CLAUDE.md": {
@@ -739,7 +739,7 @@
       "executable": false
     },
     "package.json": {
-      "sha256": "72496f65f6dbd91e9e7937cf71a43562e53eff20b973f89774f8ce2a4ad8e54b",
+      "sha256": "6989a767570a084601af91ba2ca3ef5d5e4a914dcba4febbf95344e8059543d9",
       "executable": false
     },
     "packaging.json": {
@@ -747,7 +747,7 @@
       "executable": false
     },
     "pnpm-lock.yaml": {
-      "sha256": "d33efbee176bfa54847876f6ff178bc66b0262fcc06ecf33649047d23c672b23",
+      "sha256": "ce7d75f0993f53468a414c98104d1a7ee77bf272732a34f975352a0eabda9aa2",
       "executable": false
     },
     "public/brand/apple-touch-icon.png": {
@@ -1215,7 +1215,7 @@
       "executable": false
     },
     "RELEASE.json": {
-      "sha256": "f036c9af1d21af0cc10f6c64ac84a5435bc54f95e1297f29ad602d9aa875c465",
+      "sha256": "b2c32d3c1e5822d643b7081781ec0d34f86fefa597763fd6e3011a3949d7e621",
       "executable": false
     },
     "rer-project.json": {
@@ -1959,7 +1959,7 @@
       "executable": false
     },
     "seed.json": {
-      "sha256": "d9293658e32863de1176eb6ab1a3fa96e59161d2c80e9602d7c13a5b74177b2f",
+      "sha256": "c4e887058fdc87affabb5e8b336faa9ef25ae18f97f85fc4da4193d8e2b3af9e",
       "executable": false
     },
     "src/auth.server.ts": {
