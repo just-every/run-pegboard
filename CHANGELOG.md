@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-14
+
+The Overdue total now names the tasks it counts, even when the table shows another measure. Expand All source rows to see every task checked and its event references.
+
 ## 0.1.1 — 2026-11-29
 
 Pegboard demos open with Harbor Coffee’s retail packaging launch, including tasks, a team, scheduled work, approvals, and reports.

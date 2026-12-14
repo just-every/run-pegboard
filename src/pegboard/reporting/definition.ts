@@ -25,6 +25,10 @@ export function localDay(at:number, timezone:string) {
  const part=(name:string)=>parts.find(p=>p.type===name)!.value
  return `${part('year')}-${part('month')}-${part('day')}`
 }
+export function overdueAt(event:{status:string;due:string|null},cutoff:number,timezone:string) {
+ const {status,due}=event
+ return status!=='done' && !!due && (due.includes('T') ? Date.parse(due)<=cutoff : due<localDay(cutoff,timezone))
+}
 export const nextDay=(day:string)=>new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10)
 /** First instant of a local day, including short and long DST days. */
 export function midnight(day:string,timezone:string) {

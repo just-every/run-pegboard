@@ -211,7 +211,7 @@
       "executable": false
     },
     "CHANGELOG.md": {
-      "sha256": "c34364934cefa838725bebd6e6f5916ea6938caa7ee89428e4c16acb9b112b24",
+      "sha256": "6f322fbf8ceaf3c671998476d00653ff09c78eb77dd71d29631cc74badd204a8",
       "executable": false
     },
     "CLAUDE.md": {
@@ -739,7 +739,7 @@
       "executable": false
     },
     "package.json": {
-      "sha256": "72496f65f6dbd91e9e7937cf71a43562e53eff20b973f89774f8ce2a4ad8e54b",
+      "sha256": "fe8abd974286a1d23bf25cd25fb4dccb6702cebef400c67d52634918a05a7231",
       "executable": false
     },
     "packaging.json": {
@@ -1215,7 +1215,7 @@
       "executable": false
     },
     "RELEASE.json": {
-      "sha256": "f036c9af1d21af0cc10f6c64ac84a5435bc54f95e1297f29ad602d9aa875c465",
+      "sha256": "58d7202d47fe2ebb6021099ab7a0262262543d4c011be4e785977b6c61d69e0b",
       "executable": false
     },
     "rer-project.json": {
@@ -1959,7 +1959,7 @@
       "executable": false
     },
     "seed.json": {
-      "sha256": "d9293658e32863de1176eb6ab1a3fa96e59161d2c80e9602d7c13a5b74177b2f",
+      "sha256": "c4e887058fdc87affabb5e8b336faa9ef25ae18f97f85fc4da4193d8e2b3af9e",
       "executable": false
     },
     "src/auth.server.ts": {
@@ -3683,11 +3683,11 @@
       "executable": false
     },
     "src/pegboard/reporting/dashboard.ts": {
-      "sha256": "916b953fc5ac3e539e1055e692a56dcb973ba20b27ae262fdcdeb13cbb0ec259",
+      "sha256": "63ac97b5dc37cba435ff81ec882e70b8d86da017d87b6d98b338dde10bbce01c",
       "executable": false
     },
     "src/pegboard/reporting/definition.ts": {
-      "sha256": "76032f7edc6c5e7fdaf9be0a8727ddf8648c5de6c037fd2541b3fdd0940dd303",
+      "sha256": "07ff1a30362fa5c6c41be0ef229a22fb7afc1d52d4ba1e262e2d455310a7f650",
       "executable": false
     },
     "src/pegboard/reporting/exports.ts": {
@@ -4051,7 +4051,7 @@
       "executable": false
     },
     "src/pegboard/ui/pages/reports.tsx": {
-      "sha256": "b280c830e21321ec0a67dc20399070fadcb70830a825dac9e1c391b4b3fc6895",
+      "sha256": "58ee309d39a0c5225dca935740b91a5ddc4b848736de1749e0c5f87660f082c7",
       "executable": false
     },
     "src/pegboard/ui/pages/rule-request.tsx": {

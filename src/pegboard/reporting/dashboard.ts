@@ -5,7 +5,7 @@ import { rank } from '../authorization/levels'
 import { openTask } from '../tasks/access'
 import { openProject } from '../workspace/projects'
 import { workspaceSettings, type Actor } from '../workspace/people'
-import { definition, localDay, midnight, nextDay, type Definition, type Measure } from './definition'
+import { definition, overdueAt, midnight, nextDay, type Definition, type Measure } from './definition'
 import { captureMetrics, isBusinessMeasure, metricWidget, recheckMetrics, type MetricRow } from './metrics'
 
 interface Dashboard { id:string; workspace_id:string; owner_id:string; name:string; definition:string; created_at:number }
@@ -53,7 +53,7 @@ export function calculate(sources:Source[],def:Definition,at:number,metrics:Metr
    const e=event!,measure=widget.measure
    let n=amount(e,measure)
    if(measure==='completed')n=Number(e.status==='done')
-   if(measure==='overdue'){if(!e.due_known)return [{source,event:e,value:0,unknown:true}];n=Number(e.status!=='done'&&!!e.due&&(e.due.includes('T')?Date.parse(e.due)<=cutoff:e.due<localDay(cutoff,def.timezone)))}
+   if(measure==='overdue'){if(!e.due_known)return [{source,event:e,value:0,unknown:true}];n=Number(overdueAt(e,cutoff,def.timezone))}
    if(measure==='status-age-hours'||measure==='cycle-hours'){
     let index=source.events.indexOf(e)
     while(index>0&&source.events[index-1].status===e.status)index--

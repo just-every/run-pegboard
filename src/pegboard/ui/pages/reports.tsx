@@ -1,6 +1,6 @@
 import type { Viewer } from '../../../ui/viewer'
 import type { Report, Value, dashboards } from '../../reporting/dashboard'
-import { measures, supportsMeasure, widgetKinds } from '../../reporting/definition'
+import { measures, overdueAt, supportsMeasure, widgetKinds } from '../../reporting/definition'
 import { Card, Check, Field, Form, Pick, Shell, Submit, when } from '../shell'
 const label=(s:string)=>s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase())
 const number=(n:number|null)=>n===null?'Unknown':Number.isInteger(n)?String(n):n.toFixed(2)
@@ -40,6 +40,21 @@ function Chart({kind,values}:{kind:string;values:Value[]}) {
   </>}
  </svg>
 }
+function OverdueTasks({report,total}:{report:Report;total:Value}) {
+ if(total.value===null)return null
+ if(total.value===0)return <p>No overdue tasks</p>
+ // The total references every closing event, even when a different measure is selected for the table.
+ const closing=new Set(total.eventIds)
+ const cutoff=Math.min(report.window.endAt-1,report.capturedAt)
+ const tasks=report.sources.filter(source=>source.events.some(event=>
+  closing.has(event.seq) && overdueAt(event,cutoff,report.definition.timezone)
+ ))
+ return <div className="grow">
+  <h3>Overdue tasks</h3>
+  <ul>{tasks.map(task=><li key={task.id}><a href={'#source-'+task.id}>{task.title}</a></li>)}</ul>
+ </div>
+}
+
 export function ReportPage({viewer,id,name,report}:{viewer:Viewer;id:string;name:string;report:Report|null}) {
  return <Shell viewer={viewer} current="/app/reports" title={name} facts={['Native dashboard · Authorized snapshot']}>
   <Card title="Snapshot"><p><a href="/app/reports">All reports</a> · <a href="/app/settings/reports">Report settings</a></p>
@@ -58,7 +73,14 @@ export function ReportPage({viewer,id,name,report}:{viewer:Viewer;id:string;name
    {widget.basis&&<p>{widget.basis}</p>}
    {['burn-up','burn-down'].includes(widget.kind)&&<p>Blue: {widget.kind==='burn-up'?'completed':'remaining'} · Dashed: current scope</p>}
    <Chart kind={widget.kind} values={widget.values}/>
-   <ul className="rows report-values" aria-label={label(widget.kind)+' values'}>{widget.values.map((v,i)=><li key={i} data-report-value={index+':'+i}><strong>{v.label}: {number(v.value)}</strong>{v.scope!==undefined&&<span> · Scope: {number(v.scope)}</span>}<details><summary>Source rows</summary><ul>{v.sourceIds.map(sourceId=><li key={sourceId}><a href={'#source-'+sourceId}>{report.sources.find(s=>s.id===sourceId)!.title}</a></li>)}{v.metricIds?.map(id=><li key={id}><a href={'#metric-'+id}>Business record {id}</a></li>)}</ul><p>Event references: {v.eventIds.join(', ')||'none'}</p></details></li>)}</ul>
+   <ul className="rows report-values" aria-label={label(widget.kind)+' values'}>{widget.values.map((v,i)=>{
+    const overdueTotal=widget.kind==='single-number' && widget.measure==='overdue'
+    return <li key={i} data-report-value={index+':'+i}>
+     <strong>{v.label}: {number(v.value)}</strong>{v.scope!==undefined&&<span> · Scope: {number(v.scope)}</span>}
+     {overdueTotal&&<OverdueTasks report={report} total={v}/>}
+     <details><summary>{overdueTotal?`All source rows (${v.sourceIds.length})`:'Source rows'}</summary><ul>{v.sourceIds.map(sourceId=><li key={sourceId}><a href={'#source-'+sourceId}>{report.sources.find(s=>s.id===sourceId)!.title}</a></li>)}{v.metricIds?.map(id=><li key={id}><a href={'#metric-'+id}>Business record {id}</a></li>)}</ul><p>Event references: {v.eventIds.join(', ')||'none'}</p></details>
+    </li>
+   })}</ul>
   </Card>)}</div>
   <Card title="Source rows"><ul className="rows">{report.sources.map(source=><li id={'source-'+source.id} key={source.id}><a href={'/app/tasks/'+source.id}>{source.title}</a> · <code>{source.id}</code><details><summary>Event-time history</summary><ul>{source.events.map(e=><li key={e.seq}>{when(e.at)} · {e.kind} · {e.status} · {e.effort} effort hours · {e.projects.length?'In selected scope':'Outside selected scope'} · Event {e.seq}</li>)}</ul></details></li>)}</ul></Card>
   {!!report.metrics?.length&&<Card title="Business source records"><ul className="rows">{report.metrics.map(row=><li key={row.measure+':'+row.id} id={'metric-'+row.measure+':'+row.id} data-report-metric={row.measure}>

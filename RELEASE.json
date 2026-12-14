@@ -1,11 +1,11 @@
 {
-  "version": "0.1.1",
-  "previousVersion": "0.1.0",
-  "publicReleaseNotes": "Pegboard demos open with Harbor Coffee’s retail packaging launch, including tasks, a team, scheduled work, approvals, and reports.",
+  "version": "0.1.2",
+  "previousVersion": "0.1.1",
+  "publicReleaseNotes": "The Overdue total now names the tasks it counts, even when the table shows another measure. Expand All source rows to see every task checked and its event references.",
   "migrations": [],
   "breaking": false,
   "agentUpdateInstructions": "Deploy the new version with the existing configuration. This patch has no new database migrations.",
   "contractChanges": {},
   "extensionPointChanges": [],
-  "date": "2026-11-29"
+  "date": "2026-12-14"
 }
