@@ -183,11 +183,11 @@
       "executable": false
     },
     ".github/workflows/verify-nightly.yml": {
-      "sha256": "45c6e89a797a3e0ce6fac9cec5b28c952ee357d3cd1c689cd854604a2edb7dbc",
+      "sha256": "c595062f89629f5b96f6e4ef5d6c837476e3cba8f53d9f6d23063d24b33b5474",
       "executable": false
     },
     ".github/workflows/verify.yml": {
-      "sha256": "f2bd9bd3f766b3ccc7942577f4bb51559d815d69c00dfcd9a8ccecf7c6dd2b84",
+      "sha256": "1d2d70ef9e95801c50c8b954cfc54b71e12dcb58be3c8c225c14f7feacdd19bf",
       "executable": false
     },
     ".gitignore": {
@@ -207,7 +207,7 @@
       "executable": false
     },
     "base-copies.json": {
-      "sha256": "56f30d8d6f7ae53f54fed28f65fccead4e772e77d94c4f5c04510b97b8ee6b78",
+      "sha256": "3b4f28cfadb0ea608b640248de2ff8adf4b08bf9eed2551bbf0baea536758ed2",
       "executable": false
     },
     "CHANGELOG.md": {
