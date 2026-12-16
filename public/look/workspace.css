@@ -1,0 +1,121 @@
+/* The signed-in workspace keeps daily links in reach and secondary views in a native popover. */
+.workspace-bar {gap: 6px 24px; overflow-wrap: anywhere}
+.workspace-bar .lockup {font-size: 23px; flex-shrink: 1}
+.workspace-bar .person {margin-left: auto; max-width: 22vw}
+.workspace-bar .person b {font-size: 15px}
+.daily, .project-views {display: flex; align-items: center; flex-wrap: wrap; gap: 4px}
+.daily {font-size: 15px; font-weight: 550}
+.daily a, .daily button, .project-views a {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--breadcrumb-ink);
+  font: inherit; cursor: pointer; text-decoration: none;
+}
+.daily a:hover, .daily button:hover, .project-views a:hover {background: var(--tassel-paper); color: var(--ink)}
+.daily [aria-current], .daily .selected, .daily button:has(+ :popover-open) {
+  background: var(--pale); color: var(--azure-ink); font-weight: 700;
+}
+.daily button {anchor-name: --more}
+.daily button::after {content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: -3px 0 0 9px}
+#workspace-links {
+  width: min(390px, 94vw); max-height: 72dvh; overflow: auto; padding: 15px;
+  border: 1px solid var(--bar-line); border-radius: 14px; color: var(--ink); background: var(--paper); box-shadow: var(--shadow);
+}
+#workspace-links:popover-open {display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px}
+#workspace-links h2 {font: 700 13px var(--sans); margin: 6px 12px; color: var(--grey)}
+#workspace-links a {display: flex}
+@supports (top: anchor(bottom)) {
+  #workspace-links {position-anchor: --more; inset: calc(anchor(bottom) + 6px) auto auto anchor(right); margin: 0; transform: translateX(-100%)}
+}
+.project-views {background: var(--paper); padding: 6px 18px; font-size: 15px; font-weight: 600}
+.project-views a {color: var(--azure-ink)}
+.project-views a[href$="#add-task"] {margin-left: auto; background: var(--pale)}
+.project-views a[href$="#add-task"]:hover {background: var(--azure-l)}
+
+/* A quieter peg wall behind the project and its sections. */
+.project-hub {
+  background: radial-gradient(circle, var(--tag-border) .9px, transparent 1px) 0 0 / 20px 20px, linear-gradient(var(--pale), var(--ghost-paper));
+  min-height: calc(100vh - var(--bar-h)); padding: 28px 4vw 70px; overflow-wrap: anywhere;
+}
+.project-hub > * {max-width: 1240px; margin-inline: auto; scroll-margin-top: 20px}
+.project-hub > * + * {margin-top: 26px}
+.hub-title, .hub-title > div {display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px}
+.hub-title h1 {font: 900 40px/1.15 var(--sans); letter-spacing: -.04em}
+.hub-title > div {margin-left: auto}
+.hub-title a:not(.button), .more-tasks, #new-project summary {font-size: 15px; font-weight: 600; color: var(--azure-ink); text-underline-offset: 3px}
+.hub-title .button.quiet {font-size: 15px}
+.project-summary {display: grid; grid-template-columns: 1fr minmax(190px, 21%); gap: 18px 36px; padding-bottom: 0}
+.project-summary h2 {margin-bottom: 6px; font-size: 27px}
+.project-summary h2 a {text-decoration: none}
+.project-summary h2 a:hover {color: var(--azure-ink); text-decoration: underline}
+.project-summary p {max-width: 76ch; font-size: 15px}
+.completion {display: grid; align-content: center; gap: 8px}
+.completion small, .completion time {font-size: 14px; color: var(--grey)}
+.completion progress {appearance: none; width: 100%; height: 9px; border: 0; background: var(--line); border-radius: 8px; overflow: hidden}
+.completion progress::-webkit-progress-bar {background: var(--line)}
+.completion progress::-webkit-progress-value {background: var(--green)}
+.completion progress::-moz-progress-bar {background: var(--green)}
+.project-summary .project-views {grid-column: 1/-1; border-top: 1px solid var(--line); padding-inline: 0; border-radius: 0 0 10px 10px}
+.project-summary .project-views a:first-child {padding-left: 4px}
+.project-hub svg {width: 1em; height: 1em; vertical-align: middle; margin-inline: 4px}
+.section-jumps {display: none}
+.lanes {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 22px; margin-top: 22px}
+.lane {min-width: 0}
+.lane h3, .ticket, .assignment {display: flex; align-items: center; gap: 9px}
+.lane h3 {font-size: 18px; letter-spacing: -.02em; padding: 0 4px}
+.lane h3::before {content: ''; width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--grey-2)}
+.lane h3[data-status=doing]::before {background: var(--azure)}
+.lane h3[data-status=done]::before {background: var(--green)}
+.lane h3 span {font-size: 14px; color: var(--facts-ink); background: var(--paper); border-radius: 16px; padding: 1px 8px}
+.lane p, .more-tasks {display: block; padding: 16px}
+.lane p {border: 1px dashed var(--ghost-border); background: var(--ghost-paper); margin-top: 14px; border-radius: 10px; color: var(--grey)}
+.task-link {display: grid; gap: 8px; margin-top: 14px; padding: 15px 18px; text-decoration: none; border-color: var(--bar-line); box-shadow: 0 3px 8px rgb(20 40 70 / .06)}
+.task-link:hover {border-color: var(--azure-2); box-shadow: var(--shadow)}
+.task-link:hover strong {color: var(--azure-ink)}
+.task-link strong {color: var(--ink); font-size: 17px; line-height: 1.35; letter-spacing: -.015em}
+.ticket, .assignment, .task-link small {font-size: 13px; color: var(--task-person); flex-wrap: wrap}
+.ticket {font-weight: 600; letter-spacing: .025em; min-height: 20px}
+.ticket b, .finished {border-radius: 5px; padding: 2px 7px; font-size: 12px; background: var(--pink-l); color: var(--phase-ink)}
+.finished {background: var(--green-l); color: var(--done-ink); margin-left: auto}
+.assignment {margin-top: 4px}
+.assignment time {margin-left: auto}
+.assignment .avatar {width: 25px; height: 25px; font-size: 11px}
+#new-project h2 {font-size: 21px}
+#new-project form {grid-template-columns: 1fr auto auto; align-items: end}
+#new-project summary {cursor: pointer; padding: 12px 8px}
+#new-project details[open] {grid-column: 1/-1}
+#new-project details[open] + button {justify-self: start}
+@media (max-width: 1099px) {
+  .workspace-bar.bar {display: flex; flex-wrap: wrap; padding: 12px 16px 6px}
+  .workspace-bar .crumbs {order: 3; width: 100%; margin: 0; padding: 0}
+  .workspace-bar .person {max-width: 38vw}
+  .daily {order: 4; width: 100%; justify-content: center}
+  #workspace-links {inset: 0; transform: none; margin: auto}
+}
+@media (max-width: 800px) {
+  .project-summary, #new-project form {grid-template-columns: minmax(0, 1fr)}
+  .hub-title > div {margin-left: 0; width: 100%; justify-content: space-between}
+  .project-hub {padding: 20px 16px 50px}
+  .hub-title h1 {font-size: 34px}
+  .project-summary h2 {font-size: 23px}
+  .project-summary .project-views {gap: 0}
+  .project-views a {padding-inline: 8px; font-size: 14px}
+  .project-views a[href$="#add-task"] {margin-left: 0}
+  .lanes {gap: 20px}
+}
+@media (max-width: 640px) {
+  .section-jumps {display: flex; flex-wrap: wrap; margin-top: 16px; gap: 8px}
+  .section-jumps a {padding: 10px 14px; background: var(--paper); border-radius: 20px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--bar-line)}
+  .section-jumps a:hover {border-color: var(--azure)}
+  .lane {scroll-margin-top: 16px}
+}
+@media (max-width: 540px) {
+  .daily {display: grid; grid-template-columns: repeat(3, 1fr); gap: 0}
+  .daily > a, .daily button {justify-content: center; padding: 0 3px; font-size: 14px}
+  .hub-title > div {gap: 8px}
+  .hub-title a:not(.button) {font-size: 14px; max-width: 48%}
+  .project-summary {padding: 18px 16px 0; gap: 14px}
+  .completion {grid-template-columns: 1fr auto; font-size: 14px}
+  .completion small {grid-row: 3; grid-column: 1/-1}
+  .completion time {grid-row: 1; grid-column: 2}
+  .completion progress {grid-row: 2; grid-column: 1/-1}
+}

@@ -339,7 +339,16 @@ export async function pegboardPage(request: Request, original: Bindings): Promis
       return page('Recurring work',h(RecurrencesPage,{viewer,input,items:id?[]:await listRecurrences(db,actor,workspace),view:id?await recurrenceView(db,actor,id):null,preview:!id&&input.sourceId?await previewRecurrence(db,actor,input):null,review:id&&input.review?await rereviewRecurrence(db,actor,id,input):null}))
     }
     if(section==='time' &&!tail){const prefs=await settings(db,actor);return page('Timesheets',h(TimePage,{viewer,sheets:await listSheets(db,actor,workspace),view:id?await sheetView(db,actor,id):null,deliveries:id?await timeDeliveries(db,actor,id):null,tasks:await timeTaskOptions(db,actor,workspace),day:localDay(Date.now(),prefs.timezone)}))}
-    if (section === 'projects' && !id) return page('Projects', h(ProjectsPage, { viewer, projects: await listProjects(db, actor, workspace), teams: (await listTeams(db, actor, workspace)).teams, canCreate: !!(await workspaceRole(db, actor.id, workspace)) && !['guest', 'analyst', 'agent'].includes((await workspaceRole(db, actor.id, workspace)) as string), workspace }))
+    if (section === 'projects' && !id) {
+      const projects = await listProjects(db, actor, workspace)
+      const selected = projects.find(project => project.id === url.searchParams.get('project')) ?? projects[0]
+      const role = await workspaceRole(db, actor.id, workspace)
+      return page('Projects', h(ProjectsPage, {
+        viewer, projects, workspace, teams: (await listTeams(db, actor, workspace)).teams,
+        canCreate: !!role && !['guest', 'analyst', 'agent'].includes(role),
+        preview: selected ? await board(db, actor, selected.id) : null,
+      }))
+    }
     if (section === 'projects' && id && !tail) {
       try { return await page('Project', h(ProjectPage, { viewer, data: await board(db, actor, id), id, conversionLinks:await listConversionLinks(db,actor,'project',id),editor:(await openProject(db,actor,id)).effective.capabilities.has('edit')?await editorFor(id,(await board(db,actor,id)).columns.flatMap(c=>c.tasks.map(t=>({value:t.id,label:t.title}))),`/app/projects/${id}`):null })) } catch (error) { if (error instanceof PegError && error.status === 404) return refuse(db, actor, viewer, id); throw error }
     }

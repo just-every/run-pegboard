@@ -1,15 +1,15 @@
 // The frame every Pegboard screen shares: the app's bar with its views, then the board's heading band and the page under it.
 import type { ReactNode } from 'react'
-import { AppBar, type Tab } from '../../ui/bar'
+import type { Tab } from '../../ui/bar'
 import { Flap } from '../../ui/flap'
 import { Heading } from '../../ui/heading'
-import { homeTabs } from '../../ui/home'
+import { WorkspaceBar } from './navigation'
 import type { Viewer } from '../../ui/viewer'
 
 export interface ShellProps { viewer: Viewer; current: string; crumbs?: Tab[]; title: string; chip?: string; facts?: string[]; children: ReactNode }
 export function Shell({ viewer, current, crumbs, title, chip, facts = [], children }: ShellProps) {
   return <>
-    <AppBar viewer={viewer} tabs={homeTabs(viewer, current)} crumbs={crumbs} />
+    <WorkspaceBar viewer={viewer} current={current} crumbs={crumbs} />
     <main className="board" id="main">
       <Heading title={title} chip={chip ? <Flap text={chip} tone="quiet" /> : undefined} facts={facts} />
       <section className="page">{children}</section>

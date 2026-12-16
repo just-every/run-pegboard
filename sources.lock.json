@@ -1198,6 +1198,10 @@
       "sha256": "52646e5822f6c606d4c2ed029603c3029594ba9c225e55351e7931b24b7790c4",
       "executable": false
     },
+    "public/look/workspace.css": {
+      "sha256": "89620942a8528c2516ff5a25a53acf63f93b390c49aa320ae06ca393d0051dde",
+      "executable": false
+    },
     "public/personal-day.js": {
       "sha256": "3977dc7683348be320badfdacb00dca13bd14257d97c4c12fb3c0722957d9b20",
       "executable": false
@@ -3890,6 +3894,10 @@
       "sha256": "868dd18f77ca1b364f6d281e36949f9dbfbe7139bb25da5def6a997e1f30ebf7",
       "executable": false
     },
+    "src/pegboard/ui/navigation.tsx": {
+      "sha256": "83aa47c8f5778addc83d6e27136af6b199cb5f2bddef240943288451f589d524",
+      "executable": false
+    },
     "src/pegboard/ui/pages/access-review.tsx": {
       "sha256": "1d35e75bea3ed5f99b91f733738e3c2331672d655cc3df0b3c3ded21d5f4e39f",
       "executable": false
@@ -4019,11 +4027,11 @@
       "executable": false
     },
     "src/pegboard/ui/pages/project.tsx": {
-      "sha256": "328b3d411a0d1866bc0c7c53d5bcc64ee1ef9b87ee9fd632989319e2d57ccdb7",
+      "sha256": "9bbcaee2bf300a4c88fc78aa67c41124238b1fa1c3f9ce8ad9663916e2fdffdc",
       "executable": false
     },
     "src/pegboard/ui/pages/projects.tsx": {
-      "sha256": "8186091de5a193cc4e36da6c26995cb3e7a345334cbd4673efa135bfbfe527fa",
+      "sha256": "e4dac24ae01dd2d9d984de0eeecfda72ffc4b877181ecb3d99eea7dbbad8b3c9",
       "executable": false
     },
     "src/pegboard/ui/pages/proof-review.tsx": {
@@ -4119,7 +4127,7 @@
       "executable": false
     },
     "src/pegboard/ui/routes.ts": {
-      "sha256": "d0d990e0d1084759ab3623dffe15325fbc3cbf2ef805f0909e020de73084982e",
+      "sha256": "48791cef175f74b53c68c5468957752d5ba7330d8bf340015ee2142a194c65f7",
       "executable": false
     },
     "src/pegboard/ui/schedule-editor.tsx": {
@@ -4131,7 +4139,7 @@
       "executable": false
     },
     "src/pegboard/ui/shell.tsx": {
-      "sha256": "c6784258d96dd2ef3f27a885fe52a698c538e9a966c0a66af548f2cdd8582518",
+      "sha256": "762a81066c646de7f3b6cf7a12cae50336a7d0632eeaba480fb2f12e1003706d",
       "executable": false
     },
     "src/pegboard/ui/templates/structure.tsx": {

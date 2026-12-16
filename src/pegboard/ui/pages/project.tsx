@@ -3,10 +3,9 @@ import type { board } from '../../tasks/board'
 import type { Viewer } from '../../../ui/viewer'
 import { PathWall, type Station } from '../../../ui/path'
 import { Tassel, TaskCard } from '../../../ui/task'
-import { AppBar } from '../../../ui/bar'
+import { WorkspaceBar } from '../navigation'
 import { Flap } from '../../../ui/flap'
 import { Heading } from '../../../ui/heading'
-import { homeTabs } from '../../../ui/home'
 import { Card, Field, Form, Pick, Submit, levelLabel } from '../shell'
 import {ConversionLinks} from '../conversion-links'
 import type {ConversionView} from '../../conversion/operations'
@@ -25,14 +24,21 @@ export function ProjectPage({ viewer, data, id,conversionLinks=[],editor=null }:
   }))
   const sections = data.columns.filter(column => column.section).map(column => ({ value: column.section!.id, label: column.section!.name }))
   return <>
-    <AppBar viewer={viewer} tabs={homeTabs(viewer, '/app/projects')} crumbs={[{ label: 'Projects', href: '/app/projects' }, { label: data.project.name, href: `/app/projects/${id}`, current: true }]} />
+    <WorkspaceBar viewer={viewer} current="/app/projects" crumbs={[{ label: 'Projects', href: '/app/projects' }, { label: data.project.name, href: `/app/projects/${id}`, current: true }]} />
     <main className="board" id="main">
       <Heading title={data.project.name} chip={<Flap text={data.counts.tasks && data.counts.done === data.counts.tasks ? 'DONE' : `${data.counts.tasks} TASKS`} tone={data.counts.tasks && data.counts.done === data.counts.tasks ? 'landed' : 'quiet'} />} facts={[`${data.counts.tasks} tasks`, `${data.counts.done} done`, `Owner ${data.project.owner.name}`, `Your access ${levelLabel(data.level)}`, ...(data.project.prefix ? [`References ${data.project.prefix}-n`] : [])]} />
-      <nav className="page" aria-label="Project planning"><p><a href={`/app/projects/${id}/views`}>Work views</a> · <a href={`/app/projects/${id}?view=list`}>List</a> · <a href={`/app/projects/${id}/canvas`}>Planning canvas</a> · <a href={`/app/projects/${id}/calendar`}>Calendar</a> · <a href={`/app/projects/${id}/timeline`}>Timeline</a> · <a href={`/app/projects/${id}/register`}>Delivery register</a></p></nav>
-      {(conversionLinks.length>0||can('manage_settings'))&&<section className="page"><ConversionLinks links={conversionLinks}/>{can('manage_settings')&&<Card title="Convert work"><a href={`/app/conversions?kind=project_to_task&sourceId=${id}`}>Convert to linked parent task</a></Card>}</section>}
+      <nav className="project-views" aria-label="Project planning">
+        <a href={`/app/projects/${id}/views`}>Work views</a>
+        <a href={`/app/projects/${id}?view=list`}>List</a>
+        <a href={`/app/projects/${id}/canvas`}>Planning canvas</a>
+        <a href={`/app/projects/${id}/calendar`}>Calendar</a>
+        <a href={`/app/projects/${id}/timeline`}>Timeline</a>
+        <a href={`/app/projects/${id}/register`}>Delivery register</a>
+        {can('edit') && <a href="#add-task">+ Add a task</a>}
+      </nav>
       <PathWall label={`${data.project.name}, by section`} rows={chunk(stations, 4)}>
         {(can('edit') || can('manage_settings')) && <div className="page projectbar">
-          {can('edit') && <Card title="Add a task">
+          {can('edit') && <Card title="Add a task" id="add-task">
             <Form action="/api/v1/tasks" next={`/app/projects/${id}`} label="Add a task">
               <input type="hidden" name="projectId" value={id} />
               <Field label="Task title" name="title" required /><Pick label="Task kind" name="kind" options={[{value:"task",label:"Task"},{value:"approval",label:"Approval"},{value:"milestone",label:"Milestone"}]}/>
@@ -44,6 +50,7 @@ export function ProjectPage({ viewer, data, id,conversionLinks=[],editor=null }:
             <p><a className="button quiet" href={`/app/projects/${id}/settings`}>{can('manage_settings') ? 'Settings, sharing and fields' : 'Who can see this'}</a></p></Card>
         </div>}
       </PathWall>
+      {(conversionLinks.length>0||can('manage_settings'))&&<section className="page"><ConversionLinks links={conversionLinks}/>{can('manage_settings')&&<Card title="Convert work"><a href={`/app/conversions?kind=project_to_task&sourceId=${id}`}>Convert to linked parent task</a></Card>}</section>}
       {editor&&<section className="page"><ScheduleEditor {...editor}/></section>}
     </main>
   </>
