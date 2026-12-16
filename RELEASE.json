@@ -1,11 +1,11 @@
 {
-  "version": "0.1.2",
-  "previousVersion": "0.1.1",
-  "publicReleaseNotes": "The Overdue total now names the tasks it counts, even when the table shows another measure. Expand All source rows to see every task checked and its event references.",
+  "version": "0.1.3",
+  "previousVersion": "0.1.2",
+  "publicReleaseNotes": "Projects now opens with a board preview. See who owns each task, when it’s due and how many tasks are complete, including subtasks. Jump between sections on your phone. Open More for planning and workspace links, or expand Description and sharing when starting a project.",
   "migrations": [],
   "breaking": false,
-  "agentUpdateInstructions": "Deploy the new version with the existing configuration. This patch has no new database migrations.",
+  "agentUpdateInstructions": "Back up the workspace and merge v0.1.3 with local customizations. Keep existing settings, access rules and resource IDs. Use rer 0.2.143. There are no new migrations from v0.1.2. Open Projects and check task counts, More and the sharing defaults. To roll back, restore v0.1.2 with local customizations and keep the database and migration history intact.",
   "contractChanges": {},
   "extensionPointChanges": [],
-  "date": "2026-12-14"
+  "date": "2026-12-16"
 }

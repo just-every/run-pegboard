@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-16
+
+Projects now opens with a board preview. See who owns each task, when it’s due and how many tasks are complete, including subtasks. Jump between sections on your phone. Open More for planning and workspace links, or expand Description and sharing when starting a project.
+
 ## 0.1.2 — 2026-12-14
 
 The Overdue total now names the tasks it counts, even when the table shows another measure. Expand All source rows to see every task checked and its event references.
